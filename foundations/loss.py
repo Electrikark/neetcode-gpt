@@ -27,13 +27,11 @@ class Solution:
         # for true values
         for i,item in enumerate(y_true):
             array=[]
-            print(i,item)
             for l,value in enumerate(item):
                 y_pred[i][l]+=10**(-7) #epsilon
                 L=y_true[i][l]*np.log(y_pred[i][l])
                 array.append(L)
             answer.append(sum(array))
-            print(array)
         return round(sum(answer)/-len(answer),4)
         # return answer
         pass
